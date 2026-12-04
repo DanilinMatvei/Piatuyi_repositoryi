@@ -13,14 +13,10 @@ public class Main {
         System.out.println(Arrays.toString(nationalTeam)); // [51, 45, 31, 31, 30, 24, 22, 20, 18, 17]
     }
 
-    /** Метод для слияния всех команд в одну национальную (топ-10) */
+    /** Метод для слияния всех команд в одну национальную */
     public static int[] mergeAll(int[][] teams) {
-        if (teams == null || teams.length == 0) {
-            return new int[0];
-        }
-
-        // Берём топ-10 из первой команды как базовый результат
-        int[] result = merge(new int[0], teams[0]);
+        // Берём первую команду как базовый результат (доп. память O(1), т.к. это ссылка)
+        int[] result = teams[0];
 
         // Последовательно сливаем результат с каждой следующей командой
         for (int i = 1; i < teams.length; i++) {
@@ -30,19 +26,14 @@ public class Main {
         return result;
     }
 
-    /** Метод для слияния двух отсортированных по убыванию команд (лимит 10 игроков) */
+    /** Метод для слияния двух команд по 10 человек в одну */
     public static int[] merge(int[] teamA, int[] teamB) {
-        if (teamA == null) teamA = new int[0];
-        if (teamB == null) teamB = new int[0];
-
-        int limit = Math.min(10, teamA.length + teamB.length);
-        int[] result = new int[limit];
-
+        int[] result = new int[10];
         int i = 0;
         int j = 0;
 
-        for (int k = 0; k < limit; k++) {
-            if (i < teamA.length && (j >= teamB.length || teamA[i] >= teamB[j])) {
+        for (int k = 0; k < 10; k++) {
+            if (teamA[i] >= teamB[j]) {
                 result[k] = teamA[i++];
             } else {
                 result[k] = teamB[j++];
